@@ -1,0 +1,68 @@
+name: build-firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Dotted target path, e.g. bayckrc.rx_900.nano"
+        required: true
+        default: "bayckrc.rx_900.nano"
+      domain:
+        description: "Regulatory domain (must match your transmitter)"
+        required: true
+        type: choice
+        default: "FCC_915"
+        options:
+          - FCC_915
+          - AU_915
+          - EU_868
+          - IN_866
+          - ISM_2400
+          - EU_CE_2400
+      version:
+        description: "ExpressLRS release tag"
+        required: true
+        default: "4.1.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PlatformIO
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install platformio
+
+      - name: Build firmware
+        run: |
+          python build_rx.py \
+            --target "${{ inputs.target }}" \
+            --domain "${{ inputs.domain }}" \
+            --version "${{ inputs.version }}" \
+            --workdir "$RUNNER_TEMP/build" \
+            --out out
+
+      - name: Verify embedded configuration
+        run: |
+          for f in out/*.bin; do
+            python tools/verify_firmware.py "$f"
+          done
+
+      - name: Show output
+        run: ls -la out
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: elrs-${{ inputs.target }}-${{ inputs.domain }}-${{ inputs.version }}
+          path: out/*
+          if-no-files-found: error
