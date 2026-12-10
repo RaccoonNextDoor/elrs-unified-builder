@@ -1,0 +1,23 @@
+﻿{
+    "flash_total":  991216,
+    "sha256_gzip":  "62bd29fb2957656ed197d57da85e9923c11ac4e005d42f3244b1a6d98aad181e",
+    "elrs_commit":  "a9d4a9cb5b",
+    "size_raw":  549760,
+    "flash_discriminator":  3675481176,
+    "target":  "bayckrc.rx_900.nano",
+    "size_gzip":  400695,
+    "domain":  "FCC_915",
+    "env":  "Unified_ESP8285_900_RX_via_WIFI",
+    "user_defines":  [
+                         "-DRegulatory_Domain_FCC_915",
+                         "-DAUTO_WIFI_ON_INTERVAL=60",
+                         "-DLOCK_ON_FIRST_CONNECTION"
+                     ],
+    "product_name":  "BAYCKRC 900MHz Nano RX",
+    "lua_name":  "BK 900 Nano RX",
+    "platform":  "esp8285",
+    "ram_used":  50012,
+    "elrs_version":  "4.1.0",
+    "flash_used":  542896,
+    "ram_total":  81920
+}
